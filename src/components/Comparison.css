@@ -1,0 +1,208 @@
+.why-section {
+  background: #f8fafc;
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 30px !important;
+}
+
+.wh-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Table Wrapper for Horizontal Scroll on Mobile */
+.cmp-table-wrapper {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 10px 4px 30px;
+}
+
+/* Grid Layout */
+.cmp-grid {
+  display: grid;
+  grid-template-columns: 220px 1fr 1fr;
+  column-gap: 28px;
+  position: relative;
+}
+
+/* Flatten the row DOM nodes so children align to the parent grid */
+.cmp-row {
+  display: contents;
+}
+
+/* ================================================================
+   Aspect Column (Left)
+   ================================================================ */
+.cmp-aspect-cell {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e293b;
+  padding: 15px 0 15px 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.cmp-aspect-cell--empty {
+  border-bottom: none;
+}
+
+.cmp-aspect-bullet {
+  width: 6px;
+  height: 6px;
+  background: #6366f1;
+  border-radius: 50%;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+/* ================================================================
+   Raise Smart Advantage Column (Center Card)
+   ================================================================ */
+.cmp-rsmart-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: linear-gradient(135deg, #7c3aed, #4f46e5);
+  color: #ffffff;
+  padding: 15px 24px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.6;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(79, 70, 229, 0.04), -10px 0 30px rgba(79, 70, 229, 0.04);
+}
+
+/* Header styling */
+.cmp-rsmart-cell--header {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px 24px 18px;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  border-bottom: none;
+  box-shadow: 0 -10px 30px rgba(79, 70, 229, 0.06), 10px 0 30px rgba(79, 70, 229, 0.04), -10px 0 30px rgba(79, 70, 229, 0.04);
+}
+
+/* Last Row styling */
+.cmp-row:last-child .cmp-rsmart-cell {
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+  border-bottom: none;
+  box-shadow: 0 20px 40px rgba(79, 70, 229, 0.15), 10px 0 30px rgba(79, 70, 229, 0.04), -10px 0 30px rgba(79, 70, 229, 0.04);
+}
+
+/* Card Tags and Titles */
+.cmp-card-tag {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 6px;
+}
+
+.cmp-rsmart-cell .cmp-card-tag {
+  color: #c7d2fe;
+}
+
+.cmp-normal-cell .cmp-card-tag {
+  color: #64748b;
+}
+
+.cmp-card-title {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+
+/* Icon Wrapper */
+.cmp-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 3px; /* Centers icon with the first line of text */
+}
+
+.cmp-icon-wrapper--check {
+  background: rgba(255, 255, 255, 0.18);
+  color: #34d399;
+}
+
+.cmp-icon-wrapper--x {
+  background: #f1f5f9;
+  color: #94a3b8;
+}
+
+.cmp-text {
+  font-weight: 500;
+}
+
+/* ================================================================
+   Traditional Education Column (Right Card)
+   ================================================================ */
+.cmp-normal-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: #ffffff;
+  color: #64748b;
+  padding: 15px 24px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.6;
+  border-left: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+/* Header styling */
+.cmp-normal-cell--header {
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px 24px 18px;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  border-top: 1px solid #e2e8f0;
+  border-left: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  border-bottom: none;
+  color: #0f172a;
+}
+
+.cmp-normal-cell .cmp-text {
+  font-weight: 400;
+}
+
+/* Last Row styling */
+.cmp-row:last-child .cmp-normal-cell {
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* ================================================================
+   RESPONSIVE SCROLL
+   ================================================================ */
+@media (max-width: 900px) {
+  .cmp-table-wrapper {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cmp-grid {
+    min-width: 800px;
+    padding-bottom: 16px;
+  }
+}

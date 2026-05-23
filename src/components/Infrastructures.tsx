@@ -42,7 +42,7 @@ const gallery = [
 const Infrastructures: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
+  useGSAP(() => { return;
     gsap.fromTo('.infra-header',
       { opacity: 0, y: 30 },
       { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: ref.current, start: 'top 80%' } }

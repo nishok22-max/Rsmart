@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 const Hero: React.FC = () => {
   const heroRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
+  useGSAP(() => { return;
     const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
     tl.fromTo('.hero-title-line span', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, stagger: 0.12 })
       .fromTo('.hero-tagline', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1 }, '-=0.6')
@@ -75,20 +75,6 @@ const Hero: React.FC = () => {
             <span className="plus-circle"><Plus size={16} strokeWidth={3} /></span>
             Apply Now
           </a>
-        </div>
-        
-        <div className="hero-floating-card">
-          <div className="card-image-box">
-             <img src="/r-placement.jpeg" alt="Campus" />
-          </div>
-          <div className="card-content-box">
-             <h3>Admissions Open via RSTNAT</h3>
-             <p>Admission and scholarships are determined by the Raise Smart National Aptitude Test. Earn up to a 100% full fee waiver based on your All India Rank.</p>
-             <div className="card-nav">
-                <button aria-label="Previous"><ChevronLeft size={16}/></button>
-                <button aria-label="Next"><ChevronRight size={16}/></button>
-             </div>
-          </div>
         </div>
       </div>
     </section>

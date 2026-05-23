@@ -25,7 +25,7 @@ div {
   min-height: 100dvh;
   overflow: hidden;
   display: flex;
-  align-items: flex-end; /* Align content to bottom */
+  align-items: center; /* Center content vertically */
 }
 
 .hero-bg-image {
@@ -72,10 +72,11 @@ div {
   position: relative;
   z-index: 3;
   width: 100%;
-  padding: 0 24px 60px;
+  padding: 0 24px;
+  margin-top: 60px; /* Offset for header */
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
 }
 
 .hero-text-content {
@@ -132,13 +133,13 @@ div {
   text-decoration: none;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(195,21,51,0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0,0.3);
 }
 
 .btn-apply-hero:hover {
   background: var(--primary-dark);
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(195,21,51,0.4);
+  box-shadow: 0 8px 25px rgba(0, 0, 0,0.4);
 }
 
 .plus-circle {
@@ -154,18 +155,19 @@ div {
 /* --- Floating Card --- */
 .hero-floating-card {
   display: flex;
-  background: rgba(15, 23, 42, 0.9);
+  background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border-radius: 12px;
+  border-radius: 16px;
   overflow: hidden;
-  max-width: 480px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
-  border: 1px solid rgba(255,255,255,0.1);
+  max-width: 440px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.15);
+  margin-bottom: 10px;
 }
 
 .card-image-box {
-  width: 160px;
+  width: 130px;
   flex-shrink: 0;
 }
 
@@ -176,7 +178,7 @@ div {
 }
 
 .card-content-box {
-  padding: 24px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
 }

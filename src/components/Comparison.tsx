@@ -18,7 +18,7 @@ const comparisons = [
 const Comparison: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
+  useGSAP(() => { return;
     gsap.fromTo('.wh-header', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' } });
     
     // Header row entrance

@@ -54,7 +54,7 @@
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: rgba(195, 21, 51, 0.9); /* primary red */
+  background: rgba(0, 0, 0, 0.9); /* primary red */
   color: var(--white);
   border: none;
   display: flex;
@@ -62,7 +62,7 @@
   justify-content: center;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 0 0 0 rgba(195, 21, 51, 0.5);
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.5);
   animation: pulse-red 2s infinite;
 }
 
@@ -72,9 +72,9 @@
 }
 
 @keyframes pulse-red {
-  0% { box-shadow: 0 0 0 0 rgba(195, 21, 51, 0.4); }
-  70% { box-shadow: 0 0 0 20px rgba(195, 21, 51, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(195, 21, 51, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.4); }
+  70% { box-shadow: 0 0 0 20px rgba(0, 0, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
 }
 
 /* --- Impact Section --- */
@@ -93,7 +93,7 @@
   left: -10%;
   width: 60%;
   height: 200%;
-  background: radial-gradient(circle, rgba(195, 21, 51, 0.15) 0%, transparent 60%);
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.15) 0%, transparent 60%);
   pointer-events: none;
 }
 
@@ -111,7 +111,7 @@
 .impact-stat h3 {
   font-family: var(--font-heading);
   font-size: clamp(4rem, 8vw, 7rem);
-  color: var(--primary);
+  color: var(--white);
   line-height: 1;
   margin-bottom: 8px;
 }
@@ -129,6 +129,7 @@
   font-size: clamp(3rem, 5vw, 4.5rem);
   line-height: 1;
   margin-bottom: 24px;
+  color: var(--white);
 }
 
 .impact-text p {

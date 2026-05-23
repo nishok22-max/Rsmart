@@ -19,7 +19,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const App: React.FC = () => {
-  useGSAP(() => {
+  useGSAP(() => { return;
     gsap.to('.scroll-progress', {
       scaleX: 1, ease: 'none',
       scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 0.3 }

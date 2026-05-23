@@ -27,7 +27,7 @@ const interests = [
 const AcademicWings: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
+  useGSAP(() => { return;
     let mm = gsap.matchMedia();
 
     mm.add("(min-width: 769px)", () => {

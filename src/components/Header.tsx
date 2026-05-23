@@ -15,7 +15,7 @@ const Header: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useGSAP(() => {
+  useGSAP(() => { return;
     gsap.fromTo('.navbar-pill', { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power4.out", delay: 0.2 });
   }, { scope: headerRef });
 

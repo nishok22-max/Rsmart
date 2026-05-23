@@ -35,7 +35,7 @@ const S4S: React.FC = () => {
     return () => clearInterval(interval);
   }, []);
 
-  useGSAP(() => {
+  useGSAP(() => { return;
     gsap.fromTo('.s4s-header', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' } });
     gsap.fromTo('.s4s-benefit', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.08, ease: "power2.out", scrollTrigger: { trigger: '.s4s-benefits', start: 'top 85%' } });
     

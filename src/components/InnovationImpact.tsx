@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 const InnovationImpact: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
+  useGSAP(() => { return;
     gsap.fromTo('.innovation-text', { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: '.innovation-row', start: 'top 80%' } });
     gsap.fromTo('.innovation-image', { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: '.innovation-row', start: 'top 80%' } });
     
@@ -30,10 +30,7 @@ const InnovationImpact: React.FC = () => {
             </div>
             <div className="innovation-image">
               <div className="image-wrapper">
-                <img src="/r-campus2.jpeg" alt="Students collaborating" />
-                <button className="play-button" aria-label="Play video">
-                  <Play size={24} fill="currentColor" />
-                </button>
+                <img src="/image.png" alt="Students collaborating" />
               </div>
             </div>
           </div>

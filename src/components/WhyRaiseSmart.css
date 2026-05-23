@@ -83,7 +83,7 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: rgba(195, 21, 51, 0.1);
+  background: rgba(0, 0, 0, 0.1);
   color: var(--primary);
   display: flex;
   align-items: center;

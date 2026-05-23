@@ -16,7 +16,7 @@ const stats = [
 const AnimatedStats: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
+  useGSAP(() => { return;
     // Initial entry
     gsap.fromTo('.stat-box', { opacity: 0, scale: 0.8 }, {
       opacity: 1, scale: 1, duration: 0.8, stagger: 0.15, ease: "back.out(1.7)",

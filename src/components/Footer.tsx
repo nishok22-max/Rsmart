@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 const Footer: React.FC = () => {
   const footerRef = useRef<HTMLElement>(null);
 
-  useGSAP(() => {
+  useGSAP(() => { return;
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: footerRef.current,

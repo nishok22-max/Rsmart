@@ -155,7 +155,7 @@ const Placements: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [selectedStudent, setSelectedStudent] = useState<Student | null>(null);
 
-  useGSAP(() => {
+  useGSAP(() => { return;
     gsap.fromTo('.pl-header',
       { opacity: 0, y: 30 },
       { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' } }

@@ -34,21 +34,21 @@
   border-radius: 14px;
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-sm);
-  transition: transform .4s cubic-bezier(.25,1,.5,1), box-shadow .4s ease;
+  transition: transform .4s cubic-bezier(.25, 1, .5, 1), box-shadow .4s ease;
   backdrop-filter: blur(16px);
 }
 
 .pl-stat:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
-  border-color: rgba(99,102,241,.22);
+  border-color: rgba(99, 102, 241, .22);
 }
 
 .pl-stat-icon {
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background: rgba(99,102,241,.08);
+  background: rgba(99, 102, 241, .08);
   color: var(--primary);
   display: flex;
   align-items: center;
@@ -96,10 +96,10 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%,-50%);
+  transform: translate(-50%, -50%);
   font-size: 130px;
   font-weight: 900;
-  color: rgba(15,23,42,.012);
+  color: rgba(15, 23, 42, .012);
   letter-spacing: 28px;
   white-space: nowrap;
   pointer-events: none;
@@ -114,17 +114,22 @@
   position: relative;
   z-index: 1;
   width: max-content;
-  animation: marquee 35s linear infinite;
+  animation: marquee 4s linear infinite !important;
   padding: 10px 0;
 }
 
 .pl-grid:hover {
-  animation-play-state: paused;
+  animation-play-state: paused !important;
 }
 
 @keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(calc(-50% - 9px)); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(calc(-50% - 9px));
+  }
 }
 
 /* ---- Card ---- */
@@ -134,8 +139,8 @@
   overflow: hidden;
   cursor: pointer;
   border: 1px solid var(--glass-border);
-  box-shadow: 0 4px 20px rgba(0,0,0,.03);
-  transition: transform .4s cubic-bezier(.25,1,.5,1), box-shadow .4s ease, border-color .3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .03);
+  transition: transform .4s cubic-bezier(.25, 1, .5, 1), box-shadow .4s ease, border-color .3s ease;
   display: flex;
   flex-direction: column;
   width: 290px;
@@ -144,23 +149,23 @@
 
 .pl-card:hover {
   transform: translateY(-8px) scale(1.02);
-  box-shadow: 0 16px 36px rgba(0,0,0,.08);
-  border-color: rgba(99,102,241,.25);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .08);
+  border-color: rgba(99, 102, 241, .25);
 }
 
 /* Hero card (K.B. Mohana Rajan — ₹3 Crore) */
 .pl-card--hero {
-  border-color: rgba(239,68,68,.22);
+  border-color: rgba(239, 68, 68, .22);
   box-shadow:
-    0 6px 20px rgba(239,68,68,.08),
-    0 0 0 3px rgba(239,68,68,.05);
+    0 6px 20px rgba(239, 68, 68, .08),
+    0 0 0 3px rgba(239, 68, 68, .05);
 }
 
 .pl-card--hero:hover {
   box-shadow:
-    0 20px 40px rgba(239,68,68,.15),
-    0 0 0 4px rgba(239,68,68,.1);
-  border-color: rgba(239,68,68,.4);
+    0 20px 40px rgba(239, 68, 68, .15),
+    0 0 0 4px rgba(239, 68, 68, .1);
+  border-color: rgba(239, 68, 68, .4);
 }
 
 /* Photo area — clean white background and compact height */
@@ -180,7 +185,7 @@
   height: 100%;
   object-fit: contain;
   object-position: center bottom;
-  transition: transform .45s cubic-bezier(.25,1,.5,1);
+  transition: transform .45s cubic-bezier(.25, 1, .5, 1);
   display: block;
 }
 
@@ -268,7 +273,7 @@
 .pl-modal-bg {
   position: fixed;
   inset: 0;
-  background: rgba(255,255,255,.45);
+  background: rgba(255, 255, 255, .45);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   display: flex;
@@ -281,12 +286,17 @@
 }
 
 @keyframes modalBgIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 .pl-modal {
-  background: rgba(255,255,255,.96);
+  background: rgba(255, 255, 255, .96);
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-lg);
   border-radius: 28px;
@@ -294,12 +304,19 @@
   width: 100%;
   position: relative;
   overflow: hidden;
-  animation: modalIn .4s cubic-bezier(.25,1,.5,1) both;
+  animation: modalIn .4s cubic-bezier(.25, 1, .5, 1) both;
 }
 
 @keyframes modalIn {
-  from { transform: scale(.9) translateY(24px); opacity: 0; }
-  to   { transform: scale(1)  translateY(0);    opacity: 1; }
+  from {
+    transform: scale(.9) translateY(24px);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
 }
 
 .pl-modal-close {
@@ -464,13 +481,13 @@
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
-  box-shadow: 0 6px 18px rgba(99,102,241,.25);
+  box-shadow: 0 6px 18px rgba(99, 102, 241, .25);
   transition: all .3s ease;
 }
 
 .pl-modal-cta:hover {
   background: var(--accent);
-  box-shadow: 0 10px 26px rgba(59,130,246,.35);
+  box-shadow: 0 10px 26px rgba(59, 130, 246, .35);
   transform: translateY(-2px);
 }
 
@@ -484,7 +501,7 @@
   color: #0077B5;
   border-radius: 12px;
   border: 1px solid rgba(0, 119, 181, 0.15);
-  transition: all .3s cubic-bezier(.25,1,.5,1);
+  transition: all .3s cubic-bezier(.25, 1, .5, 1);
 }
 
 .pl-modal-linkedin-btn:hover {

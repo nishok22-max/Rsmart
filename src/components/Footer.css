@@ -44,9 +44,9 @@
 }
 
 .ft-social a:hover {
-  background: var(--primary);
-  color: var(--white);
-  border-color: var(--primary);
+  background: var(--white);
+  color: var(--black);
+  border-color: var(--white);
   transform: translateY(-2px);
 }
 
@@ -108,7 +108,7 @@
 
 .ft-legal { display: flex; gap: 20px; }
 .ft-legal a { color: rgba(255, 255, 255, 0.5); text-decoration: none; transition: color 0.3s ease; }
-.ft-legal a:hover { color: var(--primary); }
+.ft-legal a:hover { color: var(--white); }
 
 @media (max-width: 991px) {
   .ft-top { flex-direction: column; gap: 40px; }

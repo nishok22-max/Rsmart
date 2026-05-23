@@ -112,7 +112,7 @@ const benefits = [
 const WhyRaiseSmart: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
+  useGSAP(() => { return;
     let mm = gsap.matchMedia();
 
     mm.add("(min-width: 769px)", () => {

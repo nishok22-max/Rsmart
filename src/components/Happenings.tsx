@@ -37,7 +37,7 @@ const events = [
 const Happenings: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
+  useGSAP(() => { return;
     gsap.fromTo('.happenings-header', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: containerRef.current, start: 'top 80%' } });
     gsap.fromTo('.event-card', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.15, ease: "power2.out", scrollTrigger: { trigger: '.happenings-grid', start: 'top 85%' } });
   }, { scope: containerRef });

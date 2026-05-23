@@ -28,7 +28,7 @@ const companies = [
 const CompanyMarquee: React.FC = () => {
   const trackRef = useRef<HTMLDivElement>(null);
 
-  useGSAP(() => {
+  useGSAP(() => { return;
     if (trackRef.current) {
       const tl = gsap.to(trackRef.current, {
         xPercent: -50,

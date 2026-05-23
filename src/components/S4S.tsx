@@ -38,8 +38,22 @@ const S4S: React.FC = () => {
   useGSAP(() => {
     gsap.fromTo('.s4s-header', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' } });
     gsap.fromTo('.s4s-benefit', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.08, ease: "power2.out", scrollTrigger: { trigger: '.s4s-benefits', start: 'top 85%' } });
+    
+    // Slider entrance and parallax
     gsap.fromTo('.s4s-slider-wrapper', { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 1, ease: "power3.out", scrollTrigger: { trigger: '.s4s-slider-wrapper', start: 'top 80%' } });
-    gsap.fromTo('.s4s-wing', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: '.s4s-wings', start: 'top 85%' } });
+    gsap.to('.s4s-slide', {
+      yPercent: 10,
+      ease: "none",
+      scrollTrigger: { trigger: '.s4s-slider-wrapper', start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+
+    gsap.fromTo('.s4s-wing', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.2, ease: "power3.out", scrollTrigger: { trigger: '.s4s-wings', start: 'top 85%' } });
+
+    // Animate platforms (was missing)
+    gsap.fromTo('.s4s-platform', 
+      { opacity: 0, y: 20 }, 
+      { opacity: 1, y: 0, duration: 0.6, stagger: 0.15, ease: "power2.out", scrollTrigger: { trigger: '.s4s-platforms', start: 'top 85%' } }
+    );
   }, { scope: sectionRef });
 
   return (

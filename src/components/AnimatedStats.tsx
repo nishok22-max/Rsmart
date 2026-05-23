@@ -17,18 +17,26 @@ const AnimatedStats: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    gsap.fromTo('.stat-box', { opacity: 0, scale: 0.95 }, {
-      opacity: 1, scale: 1, duration: 0.6, stagger: 0.1, ease: "power2.out",
-      scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' }
+    // Initial entry
+    gsap.fromTo('.stat-box', { opacity: 0, scale: 0.8 }, {
+      opacity: 1, scale: 1, duration: 0.8, stagger: 0.15, ease: "back.out(1.7)",
+      scrollTrigger: { trigger: sectionRef.current, start: 'top 85%' }
     });
 
+    // Scrubbing numbers
     stats.forEach((stat, index) => {
       const obj = { value: 0 };
       const el = document.getElementById(`stat-val-${index}`);
       if (el) {
         gsap.to(obj, {
-          value: stat.value, duration: 2, ease: "power2.out",
-          scrollTrigger: { trigger: el, start: 'top 90%' },
+          value: stat.value, 
+          ease: "none",
+          scrollTrigger: { 
+            trigger: el, 
+            start: 'top 95%', 
+            end: 'top 40%',
+            scrub: 1 // smooth scrubbing
+          },
           onUpdate: () => {
             const formatted = stat.value >= 1000 ? Math.floor(obj.value).toLocaleString() : Math.floor(obj.value).toString();
             el.innerText = `${stat.prefix}${formatted}${stat.suffix}`;
@@ -36,6 +44,21 @@ const AnimatedStats: React.FC = () => {
         });
       }
     });
+
+    // Continuous floating effect after entry
+    gsap.to('.stat-box', {
+      y: -8,
+      duration: 2.5,
+      ease: "sine.inOut",
+      yoyo: true,
+      repeat: -1,
+      stagger: {
+        each: 0.3,
+        from: "random"
+      },
+      delay: 1 // start after entry animation
+    });
+
   }, { scope: sectionRef });
 
   return (

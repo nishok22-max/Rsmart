@@ -1,5 +1,10 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './CompanyMarquee.css';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const companies = [
   { name: 'Accenture', logo: 'https://rsmart2.rankuhigher.com/wp-content/uploads/2026/03/Accenture-logo.png' },
@@ -21,6 +26,39 @@ const companies = [
 ];
 
 const CompanyMarquee: React.FC = () => {
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    if (trackRef.current) {
+      const tl = gsap.to(trackRef.current, {
+        xPercent: -50,
+        ease: 'none',
+        duration: 40,
+        repeat: -1,
+      });
+
+      // Speed up on scroll
+      ScrollTrigger.create({
+        trigger: document.body,
+        start: 'top top',
+        end: 'bottom bottom',
+        onUpdate: (self) => {
+          const velocity = Math.abs(self.getVelocity());
+          gsap.to(tl, { 
+            timeScale: 1 + velocity / 500, 
+            duration: 0.2, 
+            overwrite: true, 
+            onComplete: () => gsap.to(tl, { timeScale: 1, duration: 1 }) 
+          });
+        }
+      });
+      
+      // Pause on hover
+      trackRef.current.addEventListener('mouseenter', () => tl.pause());
+      trackRef.current.addEventListener('mouseleave', () => tl.play());
+    }
+  });
+
   return (
     <section className="company-marquee-section">
       <div className="container">
@@ -29,7 +67,7 @@ const CompanyMarquee: React.FC = () => {
         </div>
       </div>
       <div className="marquee-wrapper">
-        <div className="marquee-track">
+        <div className="marquee-track" ref={trackRef}>
           {[...companies, ...companies].map((c, i) => (
             <div className="marquee-item" key={i}>
               <img src={c.logo} alt={c.name} className="company-logo-img" loading="lazy" />

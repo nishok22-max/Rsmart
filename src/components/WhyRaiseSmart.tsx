@@ -113,14 +113,34 @@ const WhyRaiseSmart: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    gsap.fromTo('.wrs-header',
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' } }
-    );
-    gsap.fromTo('.wrs-grid-card',
-      { opacity: 0, y: 40 },
-      { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: '.wrs-grid-container', start: 'top 85%' } }
-    );
+    let mm = gsap.matchMedia();
+
+    mm.add("(min-width: 769px)", () => {
+      gsap.fromTo('.wrs-header',
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: sectionRef.current, start: 'top 80%' } }
+      );
+      
+      ScrollTrigger.batch(".wrs-grid-card", {
+        interval: 0.1,
+        batchMax: 3,
+        onEnter: batch => gsap.fromTo(batch, {opacity: 0, y: 40}, {opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: "power3.out", overwrite: true}),
+        start: "top 85%"
+      });
+    });
+
+    mm.add("(max-width: 768px)", () => {
+      gsap.fromTo('.wrs-header',
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: sectionRef.current, start: 'top 85%' } }
+      );
+      
+      gsap.utils.toArray('.wrs-grid-card').forEach((card: any) => {
+        gsap.fromTo(card, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out", scrollTrigger: { trigger: card, start: 'top 90%' } });
+      });
+    });
+
+    return () => mm.revert();
   }, { scope: sectionRef });
 
   return (
@@ -139,12 +159,12 @@ const WhyRaiseSmart: React.FC = () => {
         {/* Grid Container */}
         <div className="wrs-grid-container">
           {benefits.map((b, idx) => (
-            <div key={idx} className="wrs-grid-card" style={{ backgroundImage: `url(${b.image})` }}>
-              <div className="wrs-grid-overlay"></div>
-              
+            <div key={idx} className="wrs-grid-card">
               <div className="wrs-grid-content">
-                <div className="wrs-grid-icon-badge">{b.icon}</div>
-                <h3 className="wrs-grid-title">{b.title}</h3>
+                <div className="wrs-grid-header-row">
+                  <div className="wrs-grid-icon-badge">{b.icon}</div>
+                  <h3 className="wrs-grid-title">{b.title}</h3>
+                </div>
                 <p className="wrs-grid-subtitle">{b.subtitle}</p>
                 
                 <ul className="wrs-grid-bullets">

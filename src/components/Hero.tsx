@@ -19,6 +19,33 @@ const Hero: React.FC = () => {
 
     gsap.to('.hero-bg-image', { scale: 1.05, scrollTrigger: { trigger: heroRef.current, start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.hero-overlay', { opacity: 0.8, scrollTrigger: { trigger: heroRef.current, start: 'top top', end: 'bottom top', scrub: true } });
+
+    // Mouse parallax effect
+    const xTo = gsap.quickTo('.hero-floating-card', 'x', { duration: 0.8, ease: 'power3' });
+    const yTo = gsap.quickTo('.hero-floating-card', 'y', { duration: 0.8, ease: 'power3' });
+    
+    const handleMouseMove = (e: MouseEvent) => {
+      if (window.innerWidth <= 768) return; // Disable on mobile
+      const { clientX, clientY } = e;
+      const xPos = (clientX / window.innerWidth - 0.5) * -40; // Opposite direction
+      const yPos = (clientY / window.innerHeight - 0.5) * -40;
+      xTo(xPos);
+      yTo(yPos);
+    };
+
+    const handleMouseLeave = () => {
+      xTo(0);
+      yTo(0);
+    };
+
+    if (heroRef.current) {
+      heroRef.current.addEventListener('mousemove', handleMouseMove);
+      heroRef.current.addEventListener('mouseleave', handleMouseLeave);
+      return () => {
+        heroRef.current?.removeEventListener('mousemove', handleMouseMove);
+        heroRef.current?.removeEventListener('mouseleave', handleMouseLeave);
+      };
+    }
   }, { scope: heroRef });
 
   return (

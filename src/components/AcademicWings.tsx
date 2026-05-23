@@ -28,8 +28,31 @@ const AcademicWings: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    gsap.fromTo('.interest-header', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: containerRef.current, start: 'top 80%' } });
-    gsap.fromTo('.interest-card', { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.03, ease: "power2.out", scrollTrigger: { trigger: '.interest-grid', start: 'top 85%' } });
+    let mm = gsap.matchMedia();
+
+    mm.add("(min-width: 769px)", () => {
+      // Desktop animations
+      gsap.fromTo('.interest-header', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: containerRef.current, start: 'top 80%' } });
+      
+      // Batch stagger for grid items
+      ScrollTrigger.batch(".interest-card", {
+        interval: 0.1, // time window (in seconds) for batching
+        batchMax: 4,   // maximum batch size (matches CSS columns)
+        onEnter: batch => gsap.fromTo(batch, {opacity: 0, y: 30, scale: 0.95}, {opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.1, ease: "power2.out", overwrite: true}),
+        start: "top 85%"
+      });
+    });
+
+    mm.add("(max-width: 768px)", () => {
+      // Mobile animations (simpler, one by one)
+      gsap.fromTo('.interest-header', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: containerRef.current, start: 'top 85%' } });
+      
+      gsap.utils.toArray('.interest-card').forEach((card: any) => {
+        gsap.fromTo(card, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out", scrollTrigger: { trigger: card, start: 'top 90%' } });
+      });
+    });
+
+    return () => mm.revert();
   }, { scope: containerRef });
 
   return (

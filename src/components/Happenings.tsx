@@ -1,11 +1,7 @@
 import React, { useRef } from 'react';
 import { ArrowRight, MapPin } from 'lucide-react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import './Happenings.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const events = [
   {
@@ -13,7 +9,7 @@ const events = [
     title: 'CRAFT Hackathons & Innovation Challenges',
     date: '12 AUG',
     location: 'Rathinam IT Park',
-    image: 'https://rsmart2.rankuhigher.com/wp-content/uploads/2026/03/Hand-on-Project-1.jpg',
+    image: '/ctraft.png',
     description: 'Technical competence and career readiness challenges driven by the S4S (Students for Students) CRAFT wing.'
   },
   {
@@ -21,7 +17,7 @@ const events = [
     title: 'TALKONAUTS Leadership Summit',
     date: '05 SEP',
     location: 'Peer Power Hive',
-    image: 'https://rsmart2.rankuhigher.com/wp-content/uploads/2026/03/Industry-Exposure-1.jpg',
+    image: '/talkonauts.png',
     description: 'Focusing on communication, public speaking, and leadership development with peer-to-peer mentoring.'
   },
   {
@@ -34,44 +30,62 @@ const events = [
   }
 ];
 
-const Happenings: React.FC = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
+const EventCard: React.FC<{ event: typeof events[0], index: number }> = ({ event, index }) => {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"]
+  });
 
-  useGSAP(() => { return;
-    gsap.fromTo('.happenings-header', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: containerRef.current, start: 'top 80%' } });
-    gsap.fromTo('.event-card', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.15, ease: "power2.out", scrollTrigger: { trigger: '.happenings-grid', start: 'top 85%' } });
-  }, { scope: containerRef });
+  // Image parallax effect: pan down slightly as the card scrolls up
+  const imageY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
 
   return (
-    <section className="happenings-section section-padding" id="s4s" ref={containerRef}>
-      <div className="container">
-        <div className="happenings-header">
-          <h2 className="section-title">S4S COMMUNITY HAPPENINGS</h2>
-          <a href="#all-events" className="btn btn-outline btn-view-all">
-            View All Activities <ArrowRight size={16} />
-          </a>
+    <motion.div 
+      className="event-card"
+      ref={cardRef}
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.6, delay: index * 0.15, ease: "easeOut" }}
+    >
+      <div className="event-image-wrapper" style={{ overflow: 'hidden' }}>
+        <motion.img 
+          src={event.image} 
+          alt={event.title} 
+          className="event-image" 
+          style={{ y: imageY, scale: 1.15 }}
+        />
+      </div>
+      <div className="event-content">
+        <div className="event-location">
+          <MapPin size={14} /> {event.location}
         </div>
+        <h3 className="event-title">{event.title}</h3>
+        <p className="event-desc">{event.description}</p>
+        <button className="btn-read-more">Read More</button>
+      </div>
+    </motion.div>
+  );
+};
+
+const Happenings: React.FC = () => {
+  return (
+    <section className="happenings-section section-padding" id="s4s">
+      <div className="container">
+        <motion.div 
+          className="happenings-header"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
+          <h2 className="section-title">S4S COMMUNITY HAPPENINGS</h2>
+        </motion.div>
         
         <div className="happenings-grid">
-          {events.map(event => (
-            <div key={event.id} className="event-card">
-              <div className="event-image-wrapper">
-                <img src={event.image} alt={event.title} className="event-image" />
-                <div className="event-date-badge">
-                  {event.date.split(' ').map((part, i) => (
-                    <span key={i} className={i === 0 ? 'date-day' : 'date-month'}>{part}</span>
-                  ))}
-                </div>
-              </div>
-              <div className="event-content">
-                <div className="event-location">
-                  <MapPin size={14} /> {event.location}
-                </div>
-                <h3 className="event-title">{event.title}</h3>
-                <p className="event-desc">{event.description}</p>
-                <button className="btn-read-more">Read More</button>
-              </div>
-            </div>
+          {events.map((event, i) => (
+            <EventCard key={event.id} event={event} index={i} />
           ))}
         </div>
       </div>

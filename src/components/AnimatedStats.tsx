@@ -1,10 +1,6 @@
-import React, { useRef } from 'react';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useRef, useEffect } from 'react';
+import { motion, useInView, useMotionValue, useTransform, animate } from 'framer-motion';
 import './AnimatedStats.css';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const stats = [
   { value: 50, suffix: '+', text: 'INDUSTRY PARTNERS', prefix: '', light: false },
@@ -13,56 +9,40 @@ const stats = [
   { value: 100, suffix: '%', text: 'SCHOLARSHIPS VIA RSTNAT', prefix: '', light: false },
 ];
 
-const AnimatedStats: React.FC = () => {
-  const sectionRef = useRef<HTMLDivElement>(null);
+const StatCard: React.FC<{ stat: typeof stats[0]; index: number }> = ({ stat, index }) => {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(cardRef, { once: true, margin: "-50px" });
+  const count = useMotionValue(0);
+  const rounded = useTransform(count, (latest) => Math.floor(latest).toString());
 
-  useGSAP(() => { return;
-    // Initial entry
-    gsap.fromTo('.stat-box', { opacity: 0, scale: 0.8 }, {
-      opacity: 1, scale: 1, duration: 0.8, stagger: 0.15, ease: "back.out(1.7)",
-      scrollTrigger: { trigger: sectionRef.current, start: 'top 85%' }
-    });
-
-    // Scrubbing numbers
-    stats.forEach((stat, index) => {
-      const obj = { value: 0 };
-      const el = document.getElementById(`stat-val-${index}`);
-      if (el) {
-        gsap.to(obj, {
-          value: stat.value, 
-          ease: "none",
-          scrollTrigger: { 
-            trigger: el, 
-            start: 'top 95%', 
-            end: 'top 40%',
-            scrub: 1 // smooth scrubbing
-          },
-          onUpdate: () => {
-            const formatted = stat.value >= 1000 ? Math.floor(obj.value).toLocaleString() : Math.floor(obj.value).toString();
-            el.innerText = `${stat.prefix}${formatted}${stat.suffix}`;
-          }
-        });
-      }
-    });
-
-    // Continuous floating effect after entry
-    gsap.to('.stat-box', {
-      y: -8,
-      duration: 2.5,
-      ease: "sine.inOut",
-      yoyo: true,
-      repeat: -1,
-      stagger: {
-        each: 0.3,
-        from: "random"
-      },
-      delay: 1 // start after entry animation
-    });
-
-  }, { scope: sectionRef });
+  useEffect(() => {
+    if (isInView) {
+      animate(count, stat.value, { duration: 2, ease: "easeOut", delay: index * 0.15 });
+    }
+  }, [isInView, stat.value, count, index]);
 
   return (
-    <section className="transformative-section section-padding" ref={sectionRef}>
+    <motion.div 
+      ref={cardRef}
+      className={`stat-box ${stat.light ? 'stat-box-light' : ''}`}
+      initial={{ opacity: 0, scale: 0.8 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.8, delay: index * 0.15, type: "spring", stiffness: 100 }}
+    >
+      <div className="stat-number">
+        {stat.prefix}
+        <motion.span>{rounded}</motion.span>
+        {stat.suffix}
+      </div>
+      <div className="stat-text">{stat.text}</div>
+    </motion.div>
+  );
+};
+
+const AnimatedStats: React.FC = () => {
+  return (
+    <section className="transformative-section section-padding">
       <div className="container">
         <div className="transformative-content">
           <div className="transformative-text">
@@ -70,10 +50,7 @@ const AnimatedStats: React.FC = () => {
           </div>
           <div className="transformative-stats-grid">
             {stats.map((stat, index) => (
-              <div key={index} className={`stat-box ${stat.light ? 'stat-box-light' : ''}`}>
-                <div className="stat-number" id={`stat-val-${index}`}>{stat.prefix}0{stat.suffix}</div>
-                <div className="stat-text">{stat.text}</div>
-              </div>
+              <StatCard key={index} stat={stat} index={index} />
             ))}
           </div>
         </div>

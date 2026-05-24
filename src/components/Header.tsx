@@ -46,7 +46,7 @@ const Header: React.FC = () => {
 
           <a href="#admissions" className="btn-admissions">
             <span className="plus-circle"><Plus size={16} strokeWidth={3} /></span>
-            Admissions
+            Apply Now
           </a>
 
           <button className="icon-btn circle-btn" aria-label="Search">

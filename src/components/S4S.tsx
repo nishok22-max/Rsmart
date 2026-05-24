@@ -60,33 +60,43 @@ const S4S: React.FC = () => {
     <section className="s4s-section section-padding" id="s4s-community" ref={sectionRef}>
       <div className="container">
         <div className="s4s-header">
-          <h2 className="section-title">Students for <span className="text-gradient-neon">Students</span> <span className="s4s-brackets">(S4S)</span></h2>
+          <h2 className="section-title">STUDENTS FOR STUDENTS <span className="s4s-brackets">[S4S]</span></h2>
           <p className="s4s-desc">
             Students for Students (S4S) is a student-led platform designed to create a culture of shared learning, leadership, and innovation on campus. Built on the belief that when students learn from students, growth multiplies, S4S ensures that every opportunity becomes a learning experience for the entire student community.
           </p>
         </div>
 
-        <div className="s4s-row">
-          <div className="s4s-left">
-            <h3 className="s4s-promotes-title">S4S promotes</h3>
-            <div className="s4s-benefits">
-              {benefits.map((b, i) => (
-                <div key={i} className="s4s-benefit">
-                  <span className="s4s-benefit-icon">{b.icon}</span>
-                  <span>{b.text}</span>
-                </div>
-              ))}
+        <div className="s4s-hero-container">
+          {/* Background Slider */}
+          <div className="s4s-slider-bg">
+            {slides.map((src, i) => (
+              <img key={i} src={src} alt={`Student Life ${i + 1}`} className={`s4s-slide-bg ${i === activeSlide ? 'active' : ''}`} loading="lazy" />
+            ))}
+            <div className="s4s-slider-overlay"></div>
+          </div>
+          
+          {/* Foreground Content */}
+          <div className="s4s-hero-content">
+            <div className="s4s-hero-text">
+              <h2 className="s4s-hero-title">Students for Students</h2>
+              <p className="s4s-hero-subtitle">A student-led platform designed to create a culture of shared learning, leadership, and innovation on campus.</p>
+              <h3 className="s4s-promotes-title">S4S promotes</h3>
+              <div className="s4s-benefits">
+                {benefits.map((b, i) => (
+                  <div key={i} className="s4s-benefit">
+                    <span className="s4s-benefit-icon">{b.icon}</span>
+                    <span>{b.text}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-          <div className="s4s-slider-wrapper">
-            {slides.map((src, i) => (
-              <img key={i} src={src} alt={`Student Life ${i + 1}`} className={`s4s-slide ${i === activeSlide ? 'active' : ''}`} loading="lazy" />
+
+          {/* Dots */}
+          <div className="s4s-slide-dots">
+            {slides.map((_, i) => (
+              <button key={i} className={`s4s-dot ${i === activeSlide ? 'active' : ''}`} onClick={() => setActiveSlide(i)} />
             ))}
-            <div className="s4s-slide-dots">
-              {slides.map((_, i) => (
-                <button key={i} className={`s4s-dot ${i === activeSlide ? 'active' : ''}`} onClick={() => setActiveSlide(i)} />
-              ))}
-            </div>
           </div>
         </div>
 

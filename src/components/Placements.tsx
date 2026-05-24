@@ -180,7 +180,8 @@ const Placements: React.FC = () => {
         <div className="pl-grid-wrapper">
           <div className="pl-grid-bg-text">PLACEMENTS</div>
           <div className="pl-grid">
-            {[...students, ...students].map((s, i) => (
+            {/* Duplicated 3x for seamless infinite scroll */}
+            {[...students, ...students, ...students].map((s, i) => (
               <div
                 key={i}
                 className={`pl-card${s.isHero ? ' pl-card--hero' : ''}`}

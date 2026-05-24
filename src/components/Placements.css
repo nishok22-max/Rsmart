@@ -110,17 +110,15 @@
 /* ---- Grid (Now Marquee) ---- */
 .pl-grid {
   display: flex;
-  gap: 18px;
+  gap: 0;
   position: relative;
   z-index: 1;
   width: max-content;
-  animation: marquee 4s linear infinite !important;
+  animation: marquee 20s linear infinite !important;
   padding: 10px 0;
 }
 
-.pl-grid:hover {
-  animation-play-state: paused !important;
-}
+
 
 @keyframes marquee {
   0% {
@@ -128,7 +126,7 @@
   }
 
   100% {
-    transform: translateX(calc(-50% - 9px));
+    transform: translateX(calc(-100% / 3));
   }
 }
 
@@ -145,6 +143,7 @@
   flex-direction: column;
   width: 290px;
   flex-shrink: 0;
+  margin-right: 18px;
 }
 
 .pl-card:hover {

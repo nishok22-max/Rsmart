@@ -59,13 +59,13 @@
 .stat-number {
   font-family: var(--font-heading);
   font-size: clamp(3rem, 4vw, 4rem);
-  color: var(--primary); /* Use primary red for numbers */
+  color: var(--white); /* White for dark boxes */
   line-height: 1;
   margin-bottom: 8px;
 }
 
 .stat-box-light .stat-number {
-  color: var(--primary);
+  color: var(--primary); /* Keep dark/primary color for light boxes */
 }
 
 .stat-text {

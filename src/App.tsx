@@ -12,23 +12,18 @@ import S4S from './components/S4S';
 import Infrastructures from './components/Infrastructures';
 import Footer from './components/Footer';
 import CompanyMarquee from './components/CompanyMarquee';
-import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import AdmissionsSection from './components/AdmissionsSection';
+import { motion, useScroll } from 'framer-motion';
 
 const App: React.FC = () => {
-  useGSAP(() => { return;
-    gsap.to('.scroll-progress', {
-      scaleX: 1, ease: 'none',
-      scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 0.3 }
-    });
-  });
+  const { scrollYProgress } = useScroll();
 
   return (
     <div className="app-container">
-      <div className="scroll-progress" />
+      <motion.div 
+        className="scroll-progress" 
+        style={{ scaleX: scrollYProgress, transformOrigin: "0%", position: "fixed", top: 0, left: 0, right: 0, height: "4px", backgroundColor: "var(--color-primary)", zIndex: 1000 }} 
+      />
       <Header />
       <main>
         <Hero />
@@ -43,6 +38,7 @@ const App: React.FC = () => {
         <Placements />
         <S4S />
         <Infrastructures />
+        <AdmissionsSection />
       </main>
       <Footer />
     </div>

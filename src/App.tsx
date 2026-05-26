@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import AcademicWings from './components/AcademicWings';
@@ -15,8 +15,38 @@ import CompanyMarquee from './components/CompanyMarquee';
 import AdmissionsSection from './components/AdmissionsSection';
 import { motion, useScroll } from 'framer-motion';
 
+// Premium scrolling and animation frameworks
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
 const App: React.FC = () => {
   const { scrollYProgress } = useScroll();
+
+  // Initialize smooth scrolling engine
+  useEffect(() => {
+    const lenis = new Lenis({
+      autoRaf: false, // We will manually sync it with GSAP
+    });
+
+    // Sync Lenis scroll with GSAP ScrollTrigger
+    lenis.on('scroll', ScrollTrigger.update);
+
+    // Add Lenis's requestAnimationFrame (raf) to GSAP's ticker
+    // This ensures animations and scrolling are perfectly perfectly in sync
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+    });
+
+    // Turn off GSAP's lag smoothing to prevent jitter with Lenis
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      lenis.destroy();
+    };
+  }, []);
 
   return (
     <div className="app-container">
@@ -31,7 +61,6 @@ const App: React.FC = () => {
         <AnimatedStats />
         <Happenings />
         <InnovationImpact />
-        {/* Existing components below - might need restyling in future tasks to match */}
         <WhyRaiseSmart />
         <CompanyMarquee />
         <Comparison />

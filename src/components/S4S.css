@@ -12,15 +12,16 @@
 .s4s-header .section-title {
   color: #0f172a;
   text-transform: uppercase;
-  letter-spacing: -0.5px;
-  font-size: 2.5rem;
-  font-weight: 800;
+  letter-spacing: -1.5px;
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1.1;
 }
 
 .s4s-brackets {
   color: #0f172a;
   font-style: italic;
-  font-weight: 800;
+  font-weight: 900;
 }
 
 .s4s-desc {

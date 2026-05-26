@@ -96,6 +96,19 @@
 }
 
 @media (max-width: 600px) {
+  .transformative-section {
+    padding: 60px 0;
+  }
+  
+  .transformative-text h2 {
+    font-size: clamp(2.2rem, 8vw, 3rem);
+    margin-bottom: 24px;
+  }
+  
+  .stat-number {
+    font-size: clamp(2.5rem, 8vw, 3rem);
+  }
+
   .transformative-stats-grid {
     grid-template-columns: 1fr;
   }

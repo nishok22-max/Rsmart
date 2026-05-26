@@ -186,12 +186,75 @@
    ================================================================ */
 @media (max-width: 900px) {
   .cmp-table-wrapper {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     padding: 10px 20px 30px;
   }
 
   .cmp-grid {
-    min-width: 800px;
+    grid-template-columns: 1fr;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    gap: 24px;
+  }
+  
+  .cmp-row {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  }
+
+  .cmp-row--header {
+    display: none; /* Hide main headers, we use pseudo elements inside rows instead */
+  }
+
+  .cmp-aspect-cell {
+    border-right: none;
+    border-bottom: 2px solid #e2e8f0;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .cmp-aspect-bullet {
+    display: none;
+  }
+
+  .cmp-rsmart-cell {
+    border-right: none;
+    position: relative;
+    padding-top: 40px;
+  }
+
+  .cmp-rsmart-cell::before {
+    content: 'Raise Smart Advantage';
+    position: absolute;
+    top: 14px;
+    left: 24px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #4f46e5;
+  }
+
+  .cmp-normal-cell {
+    position: relative;
+    padding-top: 40px;
+    border-bottom: none;
+  }
+
+  .cmp-normal-cell::before {
+    content: 'Traditional Education';
+    position: absolute;
+    top: 14px;
+    left: 24px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748b;
   }
 }

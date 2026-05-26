@@ -25,6 +25,8 @@ div {
   min-height: 100dvh;
   overflow: hidden;
   display: flex;
+}
+
 .hero-bg-video-wrapper {
   position: absolute;
   inset: 0;

@@ -43,7 +43,7 @@ const Hero: React.FC = () => {
 
   const itemVariants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 50, damping: 12 } }
+    visible: { opacity: 1, y: 0, transition: { type: 'spring' as const, stiffness: 50, damping: 12 } }
   };
 
   return (

@@ -1,7 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Menu, X, Search, MoreVertical, Plus } from 'lucide-react';
+import { Menu, X, Plus } from 'lucide-react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
+// @ts-ignore
 import StaggeredMenu from './StaggeredMenu';
 import './Header.css';
 

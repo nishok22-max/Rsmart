@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { ArrowRight, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import './Happenings.css';
 

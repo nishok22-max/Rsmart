@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrainCircuit, Code, Shield, Cpu, Palette, MonitorPlay, Shirt, PieChart, TrendingUp, Landmark, LineChart } from 'lucide-react';
+import { BrainCircuit, Code, Shield, Cpu, Palette, MonitorPlay, Shirt, PieChart, TrendingUp, LineChart } from 'lucide-react';
 import { motion } from 'framer-motion';
 import './AcademicWings.css';
 
@@ -46,7 +46,7 @@ const AcademicWings: React.FC = () => {
       transition: {
         delay: (i % 4) * 0.1, // Stagger effect by column (max 4 columns)
         duration: 0.6,
-        ease: "easeOut"
+        ease: "easeOut" as const
       }
     })
   };

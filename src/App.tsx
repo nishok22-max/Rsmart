@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
+import ExploreRGU from './components/ExploreRGU';
 import AcademicWings from './components/AcademicWings';
 import AnimatedStats from './components/AnimatedStats';
 import Happenings from './components/Happenings';
@@ -57,6 +58,7 @@ const App: React.FC = () => {
       <Header />
       <main>
         <Hero />
+        <ExploreRGU />
         <AcademicWings />
         <AnimatedStats />
         <Happenings />
